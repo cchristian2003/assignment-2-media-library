@@ -49,4 +49,11 @@ public class Movie extends MediaItem
     {
         this.runtimeMins = runtimeMins;
     }
+
+    @Override
+    public String toString()
+    {
+        return ("Movie," + super.getID() + "," + super.getTitle() + ","
+                + director + "," + year + "," + runtimeMins);
+    }
 }

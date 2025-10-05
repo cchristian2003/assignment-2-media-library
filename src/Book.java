@@ -50,4 +50,11 @@ public class Book extends MediaItem
         this.pageCount = pageCount;
     }
 
+    @Override
+    public String toString()
+    {
+        return ("Book," + super.getID() + "," + super.getTitle() + ","
+                + author + "," + year + "," + pageCount);
+    }
+
 }

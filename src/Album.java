@@ -49,4 +49,11 @@ public class Album extends MediaItem
     {
         this.trackCount = trackCount;
     }
+
+    @Override
+    public String toString()
+    {
+        return ("Album," + super.getID() + "," + super.getTitle() + ","
+                + artist + "," + year + "," + trackCount);
+    }
 }
