@@ -3,13 +3,27 @@ public class Book extends MediaItem
     private String author;
     private int year;
     private int pageCount;
+    private static int bookIncrementID = 1;
 
     public Book(int ID, String title, String author, int year, int pageCount)
     {
-        super(ID, title);
+        super(assignID(ID), title);
         this.author = author;
         this.year = year;
         this.pageCount = pageCount;
+    }
+
+    private static int assignID(int ID)
+    {
+        if (ID == 0)
+        {
+            return bookIncrementID++;
+        }
+        else if (ID >= bookIncrementID)
+        {
+            bookIncrementID = ID + 1;
+        }
+        return ID;
     }
 
     @Override

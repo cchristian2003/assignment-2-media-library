@@ -3,14 +3,29 @@ public class Movie extends MediaItem
     private String director;
     private int year;
     private int runtimeMins;
+    private static int movieIncrementID = 1;
 
     public Movie(int ID, String title, String director, int year, int runtimeMins)
     {
-        super(ID, title);
+        super(assignID(ID), title);
         this.director = director;
         this.year = year;
         this.runtimeMins = runtimeMins;
     }
+
+    private static int assignID(int ID)
+    {
+        if (ID == 0)
+        {
+            return movieIncrementID++;
+        }
+        else if (ID >= movieIncrementID)
+        {
+            movieIncrementID = ID + 1;
+        }
+        return ID;
+    }
+
 
     @Override
     public void summary()
