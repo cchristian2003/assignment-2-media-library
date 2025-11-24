@@ -1,8 +1,15 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ * Main application class for the Media Library.
+ * Provides a CLI for listing, adding, and saving media items.
+ */
 public class MediaLibraryApp
 {
+    /**
+     * Displays the menu options.
+     */
     public static void displayMenu()
     {
         System.out.println("1.) List all media");
@@ -93,7 +100,9 @@ public class MediaLibraryApp
                     break;
                 case 3:
                     DataParser.saveMedia();
-                    System.out.println("Successfully saved all media!");
+                    break;
+                case 4:
+                    DataParser.saveMediaBinary();
                     break;
                 default:
                     System.out.println("Invalid choice, please try again.\n");

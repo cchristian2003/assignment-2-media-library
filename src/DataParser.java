@@ -2,11 +2,20 @@ import javax.swing.*;
 import java.io.*;
 import java.util.ArrayList;
 
+/**
+ * Handles loading and saving media items from CSV and binary files.
+ */
 public class DataParser
 {
     static ArrayList<MediaItem> media = new ArrayList<MediaItem>();
     private static String filename = "src/catalog.csv";
+    private static String binFilename = "src/catalog.bin";
 
+    /**
+     * Loads media items from the CSV file.
+     *
+     * @return ArrayList of MediaItem objects read from the CSV
+     */
     public static ArrayList<MediaItem> getMedia()
     {
         try(BufferedReader in = new BufferedReader(new FileReader(filename)))
@@ -62,6 +71,9 @@ public class DataParser
         return media;
     }
 
+    /**
+     * Saves the media catalog to a CSV file.
+     */
     public static void saveMedia()
     {
         try(PrintWriter out = new PrintWriter(new BufferedWriter(new FileWriter(filename))))
@@ -70,11 +82,30 @@ public class DataParser
             {
                 out.println(m.toString());
             }
+            System.out.println("Media successfully saved to file!");
         }
 
         catch (IOException e)
         {
             System.out.println("Error writing file " + filename + ".");
         }
+    }
+
+    /**
+     * Saves the media catalog to a binary file using Java serialization.
+     */
+    public static void saveMediaBinary()
+    {
+        try(ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(binFilename)))
+        {
+            out.writeObject(media);
+            System.out.println("Media saved to bin file!");
+        }
+
+        catch (IOException e)
+        {
+            System.out.println("Error writing to file.");
+        }
+
     }
 }

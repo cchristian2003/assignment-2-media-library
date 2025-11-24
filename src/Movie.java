@@ -1,4 +1,9 @@
-public class Movie extends MediaItem
+import java.io.Serializable;
+
+/**
+ * Represents a Movie media item.
+ */
+public class Movie extends MediaItem implements Serializable
 {
     private String director;
     private int year;
@@ -13,6 +18,16 @@ public class Movie extends MediaItem
         this.runtimeMins = runtimeMins;
     }
 
+    /**
+     * Assigns a unique ID for the item.
+     * If the ID passed in is 0, it means this is new being added via CLI,
+     * so it returns the next available ID and increments the static counter.
+     * If the ID passed in is greater than or equal to the current counter,
+     * it updates the counter to be one higher than the given ID (used when loading from CSV).
+     *
+     * @param ID the ID from CSV or 0 for a new item
+     * @return the assigned unique ID
+     */
     private static int assignID(int ID)
     {
         if (ID == 0)
